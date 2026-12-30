@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/home/Button.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import LocalSection from '../../components/blog/LocalSection.astro';
+import { posts } from '../../data/blog';
+import { site, hasLocal, areaList, areaNames } from '../../data/local';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const url = new URL(`/blog/${post.slug}`, site.url).toString();
+const dateLabel = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const pageTitle = hasLocal ? `${post.metaTitle} | ${site.name} | ${areaList}` : `${post.metaTitle} | ${site.name}`;
+const related = [
+  ...posts.filter((p) => p.slug !== post.slug && p.category === post.category),
+  ...posts.filter((p) => p.slug !== post.slug && p.category !== post.category),
+].slice(0, 3);
+const credit = `https://unsplash.com/@${post.credit.handle}?utm_source=physioci&utm_medium=referral`;
+const org = {
+  '@type': 'Organization', name: site.name, url: site.url,
+  logo: new URL(site.logo, site.url).toString(),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  ...(hasLocal ? { areaServed: areaNames.map((n) => ({ '@type': 'City', name: n })) } : {}),
+};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: post.title, description: post.description,
+    image: new URL(post.image, site.url).toString(),
+    datePublished: post.date, dateModified: post.date,
+    mainEntityOfPage: url, author: org, publisher: org,
+    keywords: post.keywords.join(', '),
+    ...(hasLocal ? { contentLocation: areaNames.map((n) => ({ '@type': 'City', name: n })) } : {}),
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog', site.url).toString() },
+    { '@type': 'ListItem', position: 3, name: post.title, item: url },
+  ] },
+];
+---
+<BaseLayout title={pageTitle} description={post.description} canonical={url} ogImage={post.image} ogType="article" jsonLd={jsonLd}>
+  <article>
+    <header class="bg-cream px-5 pb-10 pt-12 lg:pt-16">
+      <div class="mx-auto max-w-[900px]">
+        <nav aria-label="Breadcrumb" class="font-nunito text-[14px] text-[#6b6b72]">
+          <a href="/" class="hover:underline">Home</a> / <a href="/blog" class="hover:underline">Blog</a>
+        </nav>
+        <p class="mt-5 font-nunito text-[13px] font-bold uppercase tracking-[0.3em] text-[#a67c35]">{post.category}</p>
+        <h1 class="mt-3 font-jost text-[34px] font-medium leading-[1.12] text-gold-deep sm:text-[48px]">{post.title}</h1>
+        <p class="mt-4 font-nunito text-[19px] leading-[1.55] text-[#33333a]">{post.intro}</p>
+        <p class="mt-4 font-nunito text-[14px] text-[#6b6b72]">By {site.name} · <time datetime={post.date}>{dateLabel}</time> · {post.readMinutes} min read</p>
+      </div>
+    </header>
+
+    <div class="px-5 pt-8">
+      <figure class="mx-auto max-w-[1000px]">
+        <img src={post.image} alt={post.imageAlt} width="1200" height="675" fetchpriority="high" class="aspect-[16/9] w-full rounded-[18px] object-cover" />
+        <figcaption class="mt-2 text-right font-nunito text-[12px] text-[#6b6b72]">Photo by <a href={credit} class="underline" rel="noopener">{post.credit.name}</a> on <a href="https://unsplash.com/?utm_source=physioci&utm_medium=referral" class="underline" rel="noopener">Unsplash</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="mx-auto max-w-[760px] px-5 py-10 font-nunito text-[18px] leading-[1.75] text-[#33333a]">
+      <aside class="rounded-[18px] border border-[#eadfca] bg-[#fbf8f2] p-6" aria-labelledby="key-title">
+        <h2 id="key-title" class="font-jost text-[22px] font-medium text-gold-dark">Key takeaways</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          {post.takeaways.map((t) => <li>{t}</li>)}
+        </ul>
+      </aside>
+
+      {post.sections.map((s) => (
+        <section class="mt-10">
+          <h2 class="font-jost text-[28px] font-medium leading-snug text-gold-deep">{s.h}</h2>
+          {s.p?.map((t) => <p class="mt-4">{t}</p>)}
+          {s.ul && <ul class="mt-4 list-disc space-y-2 pl-6">{s.ul.map((t) => <li>{t}</li>)}</ul>}
+        </section>
+      ))}
+
+      <div class="mt-10"><LocalSection /></div>
+
+      <aside class="mt-12 rounded-[18px] bg-[#8b6114] p-7 text-white" aria-labelledby="cta-title">
+        <p class="font-nunito text-[12px] font-bold uppercase tracking-[0.3em] text-white/80">Learn more</p>
+        <h2 id="cta-title" class="mt-2 font-jost text-[26px] font-medium">{post.product.name}</h2>
+        <p class="mt-2 text-[17px] leading-[1.6] text-white/95">{post.product.blurb}</p>
+        <div class="mt-5"><Button href={post.product.href} variant="light">Explore {post.product.name}</Button></div>
+      </aside>
+
+      <section class="mt-12" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="font-jost text-[28px] font-medium text-gold-deep">Frequently asked questions</h2>
+        <div class="mt-4 divide-y divide-[#eadfca] rounded-[14px] border border-[#eadfca]">
+          {post.faqs.map((f) => (
+            <details class="group p-5">
+              <summary class="cursor-pointer list-none font-jost text-[20px] font-medium text-gold-dark">{f.q}</summary>
+              <p class="mt-3">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12" aria-labelledby="src-title">
+        <h2 id="src-title" class="font-jost text-[22px] font-medium text-gold-deep">Sources</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-6 text-[15px]">
+          {post.sources.map((s) => <li><a href={s.url} class="underline" rel="noopener nofollow" target="_blank">{s.title}</a></li>)}
+        </ul>
+      </section>
+
+      <p class="mt-10 rounded-[12px] bg-cream p-4 text-[14px] leading-[1.6] text-[#4a4a52]">
+        This article is for general information only and is not medical advice. It does not replace advice from your healthcare provider. Talk to your provider before starting any supplement, especially if you take medicines or have a health condition.<br />
+        *These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.
+      </p>
+    </div>
+  </article>
+
+  <section class="bg-white px-5 pb-16 lg:pb-24" aria-labelledby="more-title">
+    <div class="mx-auto max-w-[1200px]">
+      <h2 id="more-title" class="text-center font-jost text-[32px] font-light uppercase text-gold-deep">More <strong class="font-bold">Articles</strong></h2>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((p) => <li><PostCard post={p} /></li>)}
+      </ul>
+      <p class="mt-8 text-center"><a href="/blog" class="font-nunito text-[16px] font-bold text-[#6a4a12] underline">See all articles</a></p>
+    </div>
+  </section>
+</BaseLayout>

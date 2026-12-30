@@ -8,8 +8,25 @@ interface Props {
   description?: string;
   showComparison?: boolean;
   overlayHeader?: boolean;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }
-const { title, description = 'Physio / Sci Laboratories', showComparison = true, overlayHeader = false } = Astro.props;
+const {
+  title,
+  description = 'Physio / Sci Laboratories',
+  showComparison = true,
+  overlayHeader = false,
+  canonical,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+const siteUrl = 'https://physioci.vercel.app';
+const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +34,19 @@ const { title, description = 'Physio / Sci Laboratories', showComparison = true,
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:site_name" content="Physio/Sci Laboratories" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
