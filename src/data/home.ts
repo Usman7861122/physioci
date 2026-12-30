@@ -1,5 +1,3 @@
-import { img } from './assets';
-
 export const hero = {
   eyebrow: 'Physio / Sci Laboratories',
   title: 'Nutritional Support for your GLP-1 Weight Loss Journey',
@@ -123,31 +121,25 @@ export const experts = {
   label: 'Trusted by the best',
   title: 'Our Medical Experts',
   text: 'Having a board of advisors is important to Physio/Sci because it ensures the product is developed with expert care and attention to detail. Our team’s expertise in nutrition, exercise, and microbiology ensures a diverse approach.',
-  image: img('2026/08/doctor.png'),
+  image: '',
 };
 
 // Placeholder reviews copied from the old site. Replace with real reviews.
 export const reviews = [
-  { title: 'I Love It!', name: 'Allison E.', photo: img('2026/07/customer-allison.webp') },
-  { title: 'Absolutely the best!', name: 'Allison E.', photo: img('2026/07/customer-bryon.webp') },
-  { title: 'I feel great!', name: 'Allison E.', photo: img('2026/07/customer-christine.webp') },
+  { title: 'I Love It!', name: 'Allison E.' },
+  { title: 'Absolutely the best!', name: 'Allison E.' },
+  { title: 'I feel great!', name: 'Allison E.' },
 ].map((r) => ({
   ...r,
   quote: 'Physio/Sci is refreshing and light… I am obsessed with drinking it in the morning… it’s delicious I love it!',
 }));
-export const star = img('2026/07/star-e1785064092962.webp');
 
-export const press = [
-  { name: 'Pharmacy Times', src: img('2026/07/logo_pharmacy_times.webp') },
-  { name: 'Featured publication', src: img('2026/07/images-e1784830513131.png') },
-  { name: 'Featured publication', src: img('2026/07/BLEh0pQw_400x400-e1784830589554.jpg') },
-  { name: 'Drug Store News', src: img('2026/07/logo-drug-store-news.webp') },
-  { name: 'Nutraceuticals World', src: img('2026/07/logo-nutraceuticals-world.webp') },
-];
+// Logos are not available, so these show as names. Add logo files to public/images/press/ and use them here later.
+export const press = ['Pharmacy Times', 'Drug Store News', 'Nutraceuticals World'];
 
 export const posts = [
-  { title: 'Beyond the Scale: Supporting Your Body During Your Wellness Journey', href: '/beyond-the-scale-supporting-your-body-during-your-wellness-journey', image: img('2026/08/20700.jpg') },
-  { title: 'Fine Lines & Early Wrinkles: Why Hydration and Collagen Support Matter', href: '/fine-lines-early-wrinkles-why-hydration-and-collagen-support-matter', image: img('2026/08/56958.jpg') },
-  { title: 'Why Muscle Loss Occurs During GLP-1–Assisted Weight Loss', href: '/why-muscle-loss-occurs-during-glp-1-assisted-weightloss', image: img('2026/08/ChatGPT-Image-Aug-3-2026-07_00_41-PM.png') },
-  { title: 'GLP-1 SkinSaver + GLP-1 Sidekick', href: '/glp-1-skinsaver-glp-1-sidekick', image: img('2026/07/GLP-1-removebg-preview-e1785140565299.png') },
+  { title: 'Beyond the Scale: Supporting Your Body During Your Wellness Journey', href: '/beyond-the-scale-supporting-your-body-during-your-wellness-journey', image: '/images/bundle/bundle-gallery-2.webp' },
+  { title: 'Fine Lines & Early Wrinkles: Why Hydration and Collagen Support Matter', href: '/fine-lines-early-wrinkles-why-hydration-and-collagen-support-matter', image: '/images/skinsaver/ss-support.webp' },
+  { title: 'Why Muscle Loss Occurs During GLP-1–Assisted Weight Loss', href: '/why-muscle-loss-occurs-during-glp-1-assisted-weightloss', image: '/images/sidekick-main.webp' },
+  { title: 'GLP-1 SkinSaver + GLP-1 Sidekick', href: '/glp-1-skinsaver-glp-1-sidekick', image: '/images/bundle/bundle-gallery-1.webp' },
 ];

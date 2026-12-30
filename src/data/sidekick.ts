@@ -1,5 +1,3 @@
-import { img } from './assets';
-
 export const product = {
   handle: 'glp-1-sidekick',
   title: 'GLP-1 SIDEKICK',
@@ -7,19 +5,20 @@ export const product = {
   subtitle: 'Whole-Body Nutritional Support for GLP-1 Users and Calorie-Restricted Diets.',
 };
 
-const wp = (full: string, thumb?: string) => ({
-  thumb: img(thumb ?? full.replace('.png', '-100x100.png')),
-  src: img(full),
-  full: img(full),
+const g = (n: number, alt: string) => ({
+  thumb: `/images/gallery/gallery-thumb-${n}.webp`,
+  src: `/images/gallery/gallery-${n}.webp`,
+  full: `/images/gallery/gallery-${n}.webp`,
+  alt,
 });
 
 export const gallery = [
   { thumb: '/images/sidekick-main-thumb.webp', src: '/images/sidekick-main.webp', full: '/images/sidekick-main.webp', alt: 'GLP-1 Sidekick™' },
-  { ...wp('2026/08/side-kick-image-1-e1785957703240.png'), alt: 'GLP-1 Sidekick™ - Image 2' },
-  { ...wp('2026/08/side-kick-image-3-e1787753485288.png', '2026/08/side-kick-image-3-e1787753450176-100x100.png'), alt: 'GLP-1 Sidekick™ - Image 3' },
-  { ...wp('2026/08/side-kick-image-2-e1785957650376.png'), alt: 'GLP-1 Sidekick™ - Image 4' },
-  { ...wp('2026/08/ChatGPT-Image-Aug-5-2026-11_25_22-PM.png'), alt: 'GLP-1 Sidekick™ - Image 5' },
-  { ...wp('2026/08/glp-sidelick-1.png'), alt: 'GLP-1 Sidekick™ - Image 6' },
+  g(2, 'GLP-1 Sidekick™ - Image 2'),
+  g(3, 'GLP-1 Sidekick™ - Image 3'),
+  g(4, 'GLP-1 Sidekick™ - Image 4'),
+  g(5, 'GLP-1 Sidekick™ - Image 5'),
+  g(6, 'GLP-1 Sidekick™ - Image 6'),
 ];
 
 // Prices are static until Shopify is connected. Set variantId to the Shopify variant GID.
