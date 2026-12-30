@@ -1,6 +1,11 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { posts } from '../../data/home';
+import Button from './Button.astro';
+import { posts as allPosts } from '../../data/blog';
+
+// Latest four: one for each product, plus the protein guide.
+const picks = ['ozempic-face-causes-and-skin-support', 'how-much-protein-on-a-glp-1-a-simple-daily-plan', 'nausea-on-semaglutide-or-tirzepatide-ginger-peppermint-and-more', 'berberine-natures-ozempic-what-the-research-says'];
+const posts = picks.map((slug) => allPosts.find((p) => p.slug === slug)!).map((p) => ({ title: p.title, href: `/blog/${p.slug}`, image: p.image, alt: p.imageAlt }));
 ---
 <section class="bg-white px-5 py-16 lg:py-24" aria-labelledby="blog-title">
   <div class="mx-auto max-w-[1200px]">
@@ -10,7 +15,7 @@ import { posts } from '../../data/home';
         <li>
           <a href={p.href} class="group block h-full overflow-hidden rounded-[18px] border border-[#eadfca] bg-[#fbf8f2] transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_38px_rgba(90,60,20,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep">
             <div class="overflow-hidden">
-              <img src={p.image} alt="" width="400" height="260" loading="lazy" class="h-[190px] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src={p.image} alt={p.alt} width="400" height="260" loading="lazy" class="h-[190px] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div class="p-5">
               <h3 class="font-jost text-[19px] font-medium leading-snug text-gold-dark">{p.title}</h3>
@@ -23,5 +28,6 @@ import { posts } from '../../data/home';
         </li>
       ))}
     </ul>
+    <div class="mt-10 text-center"><Button href="/blog" variant="brown">View all articles</Button></div>
   </div>
 </section>

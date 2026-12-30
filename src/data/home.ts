@@ -137,9 +137,3 @@ export const reviews = [
 // Logos are not available, so these show as names. Add logo files to public/images/press/ and use them here later.
 export const press = ['Pharmacy Times', 'Drug Store News', 'Nutraceuticals World'];
 
-export const posts = [
-  { title: 'Beyond the Scale: Supporting Your Body During Your Wellness Journey', href: '/beyond-the-scale-supporting-your-body-during-your-wellness-journey', image: '/images/bundle/bundle-gallery-2.webp' },
-  { title: 'Fine Lines & Early Wrinkles: Why Hydration and Collagen Support Matter', href: '/fine-lines-early-wrinkles-why-hydration-and-collagen-support-matter', image: '/images/skinsaver/ss-support.webp' },
-  { title: 'Why Muscle Loss Occurs During GLP-1–Assisted Weight Loss', href: '/why-muscle-loss-occurs-during-glp-1-assisted-weightloss', image: '/images/sidekick-main.webp' },
-  { title: 'GLP-1 SkinSaver + GLP-1 Sidekick', href: '/glp-1-skinsaver-glp-1-sidekick', image: '/images/bundle/bundle-gallery-1.webp' },
-];
