@@ -1,0 +1,82 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { instagram, fallbackTiles } from '../../data/instagram';
+
+const tiles = fallbackTiles.slice(0, instagram.count);
+---
+<section class="bg-cream px-5 py-16 lg:py-24" aria-labelledby="ig-title">
+  <div class="mx-auto max-w-[1200px]">
+    <div>
+      <SectionHeading eyebrow={`@${instagram.handle}`} title="Follow us on" strong="Instagram" intro="See our latest posts, tips and product news. Tap any photo to open it on Instagram." />
+    </div>
+    <ul
+      class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      id="ig-grid"
+      data-feed={instagram.feedUrl}
+      data-count={instagram.count}
+      data-profile={instagram.profileUrl}
+      data-stagger
+    >
+      {tiles.map((t) => (
+        <li>
+          <a href={instagram.profileUrl} target="_blank" rel="noopener" class="ig-tile group relative block aspect-square overflow-hidden rounded-[14px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep" aria-label={`Open @${instagram.handle} on Instagram: ${t.alt}`}>
+            <img src={t.image} alt={t.alt} width="400" height="400" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span class="ig-hover" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-10 text-center">
+      <a href={instagram.profileUrl} target="_blank" rel="noopener" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#8b6114] px-7 font-nunito text-[16px] font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#7a5410] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep">
+        Follow @{instagram.handle}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ig-hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(110, 67, 10, 0.55); opacity: 0; transition: opacity 0.3s; }
+  .ig-tile:hover .ig-hover, .ig-tile:focus-visible .ig-hover { opacity: 1; }
+</style>
+
+<script>
+  // If a feed link is set in src/data/instagram.ts, swap the fallback tiles for the latest real posts.
+  const grid = document.getElementById('ig-grid');
+  const feed = grid?.dataset.feed;
+  if (grid && feed) {
+    const count = Number(grid.dataset.count) || 6;
+    const profile = grid.dataset.profile || '#';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    fetch(feed, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const posts = (Array.isArray(data?.posts) ? data.posts : []).slice(0, count);
+        if (!posts.length) return;
+        const first = grid.querySelector('li');
+        if (!first) return;
+        const items = posts
+          .map((p: any) => {
+            const src = p?.sizes?.medium?.mediaUrl || p?.thumbnailUrl || p?.mediaUrl;
+            if (!src) return null;
+            const li = first.cloneNode(true) as HTMLElement;
+            const a = li.querySelector('a') as HTMLAnchorElement;
+            const img = li.querySelector('img') as HTMLImageElement;
+            const caption = String(p.prunedCaption || p.caption || 'Instagram post').replace(/\s+/g, ' ').slice(0, 120);
+            a.href = p.permalink || profile;
+            a.setAttribute('aria-label', `Open this post on Instagram: ${caption}`);
+            img.src = src;
+            img.alt = caption;
+            img.removeAttribute('srcset');
+            return li;
+          })
+          .filter(Boolean) as HTMLElement[];
+        if (items.length) grid.replaceChildren(...items);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  }
+</script>
