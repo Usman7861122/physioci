@@ -11,14 +11,12 @@ export const instagram = {
   handle: 'physiosci_labs',
   profileUrl: 'https://www.instagram.com/physiosci_labs/',
   feedUrl: '' as string,
-  count: 6,
+  count: 4,
 };
 
 export const fallbackTiles = [
-  { image: '/images/sidekick-main.webp', alt: 'GLP-1 Sidekick jar' },
-  { image: '/images/skinsaver/ss-support.webp', alt: 'GLP-1 SkinSaver cream' },
-  { image: '/images/natures-glp1/nat-gallery-2.webp', alt: 'Nature’s GLP-1 bottle with capsules' },
-  { image: '/images/bundle/bundle-gallery-1.webp', alt: 'GLP-1 Sidekick and SkinSaver together' },
-  { image: '/images/skinsaver/ss-gallery-2.webp', alt: 'GLP-1 SkinSaver pump bottle on a stone shelf' },
-  { image: '/images/bundle/bundle-gallery-2.webp', alt: 'Physio/Sci Laboratories wellness products' },
+  { image: '/images/sidekick-main.webp', alt: 'GLP-1 Sidekick jar', caption: 'GLP-1 Sidekick™. Daily nutritional support made for your GLP-1 journey.' },
+  { image: '/images/skinsaver/ss-support.webp', alt: 'GLP-1 SkinSaver cream', caption: 'GLP-1 SkinSaver™. Skin support for your GLP-1 journey.' },
+  { image: '/images/natures-glp1/nat-gallery-2.webp', alt: 'Nature’s GLP-1 bottle with capsules', caption: 'Nature’s GLP-1™. Metabolic support, naturally.' },
+  { image: '/images/bundle/bundle-gallery-1.webp', alt: 'GLP-1 Sidekick and SkinSaver together', caption: 'Better together: GLP-1 Sidekick™ + GLP-1 SkinSaver™.' },
 ];
